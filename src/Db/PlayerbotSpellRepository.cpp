@@ -10,6 +10,7 @@
 #include "DatabaseEnv.h"
 #include "Field.h"
 #include "Log.h"
+#include "PlayerbotAIConfig.h"
 #include "ObjectMgr.h"
 #include "QueryResult.h"  // Required due to a poor implementation by AC
 #include "SpellInfo.h"
@@ -192,6 +193,12 @@ std::vector<uint32> const& PlayerbotSpellRepository::GetOpeningSpells(uint32 loc
 
 uint32 PlayerbotSpellRepository::GetRequiredRidingSkill(SpellInfo const* mountSpell) const
 {
+    // Temucraft early spells: the epic class mounts (Charger, Summon Charger, Dreadsteed) come at 17 and need only
+    // Apprentice Riding (mod-temucraft-classes drops their Journeyman Riding requirement)
+    if (sPlayerbotAIConfig.TemucraftEarlySpells &&
+        (mountSpell->Id == 23214 || mountSpell->Id == 34767 || mountSpell->Id == 23161))
+        return RIDING_RANK_APPRENTICE;
+
     auto const itr = _ridingSkillByMount.find(mountSpell->Id);
     if (itr != _ridingSkillByMount.end())
         return itr->second;
