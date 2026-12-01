@@ -14,6 +14,7 @@
 #include "Event.h"
 #include "PlayerbotAI.h"
 #include "PlayerbotAIConfig.h"
+#include "PlayerbotMountFaction.h"
 #include "PlayerbotSpellRepository.h"
 #include "Playerbots.h"
 #include "ServerFacade.h"
@@ -37,6 +38,10 @@ MountData CollectMountData(Player const* bot)
             continue;
 
         if (entry.second->State == PLAYERSPELL_REMOVED || !entry.second->Active || spellInfo->IsPassive())
+            continue;
+
+        // Temucraft: only its own faction's mounts and neutral ones (Playerbots.OwnFactionMountsOnly)
+        if (PlayerbotMountFaction::IsOtherFaction(bot, spellId))
             continue;
 
         // The core casts a known mount without checking Riding.
@@ -404,6 +409,10 @@ bool CheckMountStateAction::TryPreferredMount(Player* master) const
 
     // No suitable preferred mount found
     if (chosenMountId == 0)
+        return false;
+
+    // Temucraft: a preferred mount of the other faction is skipped (Playerbots.OwnFactionMountsOnly)
+    if (PlayerbotMountFaction::IsOtherFaction(bot, chosenMountId))
         return false;
 
     // Check if spell exists

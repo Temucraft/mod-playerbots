@@ -283,6 +283,12 @@ Playerbots.UseFlyMountAtMinLevel = 60
 # Default: 70
 Playerbots.UseFastFlyMountAtMinLevel = 70
 
+# Temucraft: bots ride only their own faction's mounts and neutral ones. A mount is Alliance or Horde only
+# when every item that teaches it is (faction flag, allowed races, or the reputation it needs); this covers
+# the mounts bots learn, mounts shared by the account, and preferred mounts.
+# Default: 1 (on)
+Playerbots.OwnFactionMountsOnly = 1
+
 #
 #
 ####################################################################################################

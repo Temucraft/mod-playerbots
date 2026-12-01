@@ -5,6 +5,9 @@
  */
 
 #include "PlayerbotFactory.h"
+#include "PlayerbotMountFaction.h"
+
+#include <algorithm>
 #include "BotRaceTemplates.h"
 #include "PlayerbotsDatabase.h"
 #include "AccountMgr.h"
@@ -4200,6 +4203,20 @@ void PlayerbotFactory::InitMounts()
         default:
             break;
     }
+
+    // Temucraft: no mounts of the other faction (a race's home race or its own list can be the other side's).
+    // A list left empty falls back to the faction's default mounts (Playerbots.OwnFactionMountsOnly).
+    auto ownFaction = [this](std::vector<uint32>& list, std::vector<uint32> const& fallback)
+    {
+        list.erase(std::remove_if(list.begin(), list.end(),
+                                  [this](uint32 spell) { return PlayerbotMountFaction::IsOtherFaction(bot, spell); }),
+                   list.end());
+        if (list.empty())
+            list = fallback;
+    };
+    bool const horde = bot->GetTeamId() == TEAM_HORDE;
+    ownFaction(slow, horde ? std::vector<uint32>{6654, 6653, 580} : std::vector<uint32>{470, 6648, 458, 472});
+    ownFaction(fast, horde ? std::vector<uint32>{23250, 23252, 23251} : std::vector<uint32>{23228, 23227, 23229});
 
     mounts[bot->getRace()][0] = slow;
     mounts[bot->getRace()][1] = fast;

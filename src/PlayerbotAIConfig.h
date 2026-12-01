@@ -460,6 +460,7 @@ public:
     uint32 UseFastGroundMountAtMinLevel;
     uint32 UseFlyMountAtMinLevel;
     uint32 UseFastFlyMountAtMinLevel;
+    bool OwnFactionMountsOnly;   // Temucraft: bots ride only their own faction's mounts and neutral ones
 
     // stagger flightpath takeoff
     uint32 BotTaxiDelayMin;
