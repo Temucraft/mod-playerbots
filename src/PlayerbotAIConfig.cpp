@@ -498,6 +498,7 @@ bool PlayerbotAIConfig::Initialize()
     UseFlyMountAtMinLevel = sConfigMgr->GetOption<int32>("Playerbots.UseFlyMountAtMinLevel", 60);
     UseFastFlyMountAtMinLevel = sConfigMgr->GetOption<int32>("Playerbots.UseFastFlyMountAtMinLevel", 70);
     OwnFactionMountsOnly = sConfigMgr->GetOption<bool>("Playerbots.OwnFactionMountsOnly", true);
+    TemucraftEarlySpells = sConfigMgr->GetOption<bool>("Playerbots.TemucraftEarlySpells", true);
 
     // stagger bot flightpath takeoff
     BotTaxiDelayMin = sConfigMgr->GetOption<uint32>("Playerbots.BotTaxiDelayMinMs", 350);

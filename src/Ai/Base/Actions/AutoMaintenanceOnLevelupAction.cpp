@@ -89,11 +89,14 @@ void AutoMaintenanceOnLevelupAction::LearnTrainerSpells(std::ostringstream* /*ou
 void AutoMaintenanceOnLevelupAction::LearnQuestSpells(std::ostringstream* out)
 {
     ObjectMgr::QuestMap const& questTemplates = sObjectMgr->GetQuestTemplates();
+    // Temucraft early spells: class quests start earlier (mod-temucraft-classes), so the stock "min level 10" cut
+    // would skip them
+    uint32 const minQuestLevel = sPlayerbotAIConfig.TemucraftEarlySpells ? 0 : 10;
     for (ObjectMgr::QuestMap::const_iterator i = questTemplates.begin(); i != questTemplates.end(); ++i)
     {
         Quest const* quest = i->second;
 
-        if (!quest->GetRequiredClasses() || quest->IsRepeatable() || quest->GetMinLevel() < 10 ||
+        if (!quest->GetRequiredClasses() || quest->IsRepeatable() || quest->GetMinLevel() < minQuestLevel ||
             quest->GetMinLevel() > bot->GetLevel())
         {
             continue;

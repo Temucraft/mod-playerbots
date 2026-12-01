@@ -290,6 +290,12 @@ Playerbots.UseFastFlyMountAtMinLevel = 70
 # Default: 1 (on)
 Playerbots.OwnFactionMountsOnly = 1
 
+# Temucraft early spells: bots get the quest spells (stances, Taunt, pet spells, demons, Bear Form, first
+# totems and so on) at the same earlier levels as players (mod-temucraft-classes, Temucraft.Classes.EarlySpells),
+# and the level-up quest spell pass no longer skips class quests under level 10. 0 = stock levels.
+# Default: 1 (on)
+Playerbots.TemucraftEarlySpells = 1
+
 #
 #
 ####################################################################################################

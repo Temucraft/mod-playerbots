@@ -3604,26 +3604,30 @@ void PlayerbotFactory::InitAvailableSpells()
 void PlayerbotFactory::InitClassSpells()
 {
     int32_t level = bot->GetLevel();
+    // Temucraft early spells (Playerbots.TemucraftEarlySpells): the quest spells below come at the same earlier
+    // levels as for players (mod-temucraft-classes, Temucraft.Classes.EarlySpells)
+    bool const early = sPlayerbotAIConfig.TemucraftEarlySpells;
+    auto at = [early](int32_t stock, int32_t earlier) { return early ? earlier : stock; };
     switch (bot->getClass())
     {
         case CLASS_WARRIOR:
             bot->learnSpell(78, true);
             bot->learnSpell(2457, true);
-            if (level >= 10)
+            if (level >= at(10, 5))
             {
                 bot->learnSpell(71, false);    // Defensive Stance
                 bot->learnSpell(355, false);   // Taunt
                 bot->learnSpell(7386, false);  // Sunder Armor
             }
-            if (level >= 30)
+            if (level >= at(30, 15))
                 bot->learnSpell(2458, false);  // Berserker Stance
             break;
         case CLASS_PALADIN:
             bot->learnSpell(21084, true);
             bot->learnSpell(635, true);
-            if (level >= 12)
+            if (level >= at(12, 11))
                 bot->learnSpell(7328, false);  // Redemption
-            if (level >= 20)
+            if (level >= at(20, 13))
                 bot->learnSpell(5502, false); // Sense Undead
             break;
         case CLASS_ROGUE:
@@ -3644,7 +3648,7 @@ void PlayerbotFactory::InitClassSpells()
         case CLASS_HUNTER:
             bot->learnSpell(2973, true);
             bot->learnSpell(75, true);
-            if (level >= 10)
+            if (level >= at(10, 5))
             {
                 bot->learnSpell(883, false);   // call pet
                 bot->learnSpell(1515, false);  // tame pet
@@ -3665,17 +3669,17 @@ void PlayerbotFactory::InitClassSpells()
             bot->learnSpell(687, true);
             bot->learnSpell(686, true);
             bot->learnSpell(688, false);  // summon imp
-            if (level >= 10)
+            if (level >= at(10, 5))
                 bot->learnSpell(697, false);  // summon voidwalker
-            if (level >= 20)
+            if (level >= at(20, 13))
                 bot->learnSpell(712, false);  // summon succubus
-            if (level >= 30)
+            if (level >= at(30, 15))
                 bot->learnSpell(691, false);  // summon felhunter
             break;
         case CLASS_DRUID:
             bot->learnSpell(5176, true);
             bot->learnSpell(5185, true);
-            if (level >= 10)
+            if (level >= at(10, 5))
             {
                 bot->learnSpell(5487, false);  // bear form
                 bot->learnSpell(6795, false);  // Growl
@@ -3686,11 +3690,11 @@ void PlayerbotFactory::InitClassSpells()
             bot->learnSpell(403, true);
             bot->learnSpell(331, true);
             // bot->learnSpell(66747, true); // Totem of the Earthen Ring
-            if (level >= 4)
+            if (level >= at(4, 2))
                 bot->learnSpell(8071, false);  // stoneskin totem
-            if (level >= 10)
+            if (level >= at(10, 5))
                 bot->learnSpell(3599, false);  // searing totem
-            if (level >= 20)
+            if (level >= at(20, 13))
                 bot->learnSpell(5394, false);  // healing stream totem
             break;
         default:
